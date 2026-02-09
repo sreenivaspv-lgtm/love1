@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LOVE.EXE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg,#ff5fa2,#7b2ff7,#2b1055);
+  color:white;
+}
+
+#sceneWrapper{
+  position:absolute;
+  top:5%;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  height:65%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:20px;
+  background: linear-gradient(135deg,#ff9ad5,#7f7bff);
+  box-shadow:0 0 40px rgba(255,255,255,0.3);
+}
+
+#scene{
+  max-width:100%;
+  max-height:100%;
+  border-radius:18px;
+  opacity:0;
+  transition:0.5s;
+}
+
+#dialogueBox{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  padding:18px;
+  background: linear-gradient(135deg,#2b1055,#000);
+  box-sizing:border-box;
+}
+
+#dialogueText{
+  font-size:18px;
+  line-height:1.5;
+}
+
+#nextBtn{
+  background:linear-gradient(135deg,#ff4d9d,#ff77b7);
+  border:none;
+  padding:12px 24px;
+  border-radius:30px;
+  color:white;
+  font-size:16px;
+  box-shadow:0 0 15px rgba(255,105,180,0.9);
+}
+
+#nextBtn:active{
+  transform:scale(0.95);
+}
+</style>
+</head>
+
+<body>
+
+<div id="sceneWrapper">
+  <img id="scene">
+</div>
+
+<div id="dialogueBox">
+  <div id="dialogueText"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+    <div>Tap NEXT 💕</div>
+    <button id="nextBtn">NEXT ▶</button>
+  </div>
+</div>
+
+<script>
+const scenes = [
+  { img:"images/pic1.jpg", text:["Booting LOVE.EXE…","Player detected.","Mrs Kannaa ❤️"]},
+  { img:"images/pic2.jpg", text:["Memories loading…","Every moment with you matters."]},
+  { img:"images/pic3.jpg", text:["System warning ⚠️","Heart overload.","Cause: You 😘"]},
+  { img:"images/pic4.jpg", text:["Final level unlocked…","My favorite chapter is us."]},
+  { img:"images/pic5.jpg", text:["Mrs Kannaa…","Will you be my Valentine? ❤️","LEVEL COMPLETE 💖"]}
+];
+
+let s=0,t=0;
+const img=document.getElementById("scene");
+const txt=document.getElementById("dialogueText");
+const btn=document.getElementById("nextBtn");
+
+function load(){
+  img.style.opacity=0;
+  img.src=scenes[s].img;
+  txt.innerText=scenes[s].text[t];
+  img.onload=()=>img.style.opacity=1;
+}
+
+btn.onclick=()=>{
+  t++;
+  if(t>=scenes[s].text.length){
+    s++; t=0;
+    if(s>=scenes.length){
+      btn.innerText="❤️";
+      return;
+    }
+  }
+  load();
+};
+
+load();
+</script>
+
+</body>
+</html>
